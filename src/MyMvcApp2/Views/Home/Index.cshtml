@@ -1,8 +1,72 @@
-﻿@{
+﻿@model HomeIndexViewModel
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="card bg-base-100">
+    <div class="card-body">
+        <div class="card-title">
+            <div class="flex-1">Employee List</div>
+            <a class="btn btn-primary">Add New Employee</a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.FirstName)</th>
+                        <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.LastName)</th>
+                        <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.Department)</th>
+                        <th class="w-0"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Employees.Any())
+                    {
+                        for (int i = 0; i < Model.Employees.Count(); i++)
+                        {
+                            <tr class="hover:bg-base-300">
+                                <td>@Model.Employees.ElementAt(i).FirstName</td>
+                                <td>@Model.Employees.ElementAt(i).LastName</td>
+                                <td>@Model.Employees.ElementAt(i).Department</td>
+                                <td>
+                                    <div class="join">
+                                        <div class="tooltip" data-tip="Details">
+                                            <a class="btn btn-ghost btn-square join-item text-info">
+                                                <span class="material-symbols-outlined">info</span>
+                                            </a>
+                                        </div>
+                                        <div class="tooltip" data-tip="Delete">
+                                            <a class="btn btn-ghost btn-square join-item text-error">
+                                                <span class="material-symbols-outlined">delete</span>
+                                            </a>
+                                        </div>
+                                        <div class="tooltip" data-tip="More">
+                                            <button popovertarget="@($"more-actions-{@Model.Employees.ElementAt(i).Id}")"
+                                                    type="button"
+                                                    class="btn btn-ghost btn-square join-item">
+                                                <span class="material-symbols-outlined">more_horiz</span>
+                                            </button>
+                                            <div popover
+                                                 id="@($"more-actions-{@Model.Employees.ElementAt(i).Id}")"
+                                                 class="dropdown dropdown-end rounded-box bg-base-200">
+                                                <ul class="menu text-nowrap">
+                                                    <li>
+                                                        <a>Action 1</a>
+                                                    </li>
+                                                    <li>
+                                                        <a>Action 2</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
