@@ -4,69 +4,77 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="card bg-base-100">
-    <div class="card-body">
-        <div class="card-title">
-            <div class="flex-1">Employee List</div>
-            <a class="btn btn-primary">Add New Employee</a>
-        </div>
-        <div class="overflow-x-auto">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.FirstName)</th>
-                        <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.LastName)</th>
-                        <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.Department)</th>
-                        <th class="w-0"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.Employees.Any())
-                    {
-                        for (int i = 0; i < Model.Employees.Count(); i++)
-                        {
-                            <tr class="hover:bg-base-300">
-                                <td>@Model.Employees.ElementAt(i).FirstName</td>
-                                <td>@Model.Employees.ElementAt(i).LastName</td>
-                                <td>@Model.Employees.ElementAt(i).Department</td>
-                                <td>
-                                    <div class="join">
-                                        <div class="tooltip" data-tip="Details">
-                                            <a class="btn btn-ghost btn-square join-item text-info">
-                                                <span class="material-symbols-outlined">info</span>
-                                            </a>
-                                        </div>
-                                        <div class="tooltip" data-tip="Delete">
-                                            <a class="btn btn-ghost btn-square join-item text-error">
-                                                <span class="material-symbols-outlined">delete</span>
-                                            </a>
-                                        </div>
-                                        <div class="tooltip" data-tip="More">
-                                            <button popovertarget="@($"more-actions-{@Model.Employees.ElementAt(i).Id}")"
-                                                    type="button"
-                                                    class="btn btn-ghost btn-square join-item">
-                                                <span class="material-symbols-outlined">more_horiz</span>
-                                            </button>
-                                            <div popover
-                                                 id="@($"more-actions-{@Model.Employees.ElementAt(i).Id}")"
-                                                 class="dropdown dropdown-end rounded-box bg-base-200">
-                                                <ul class="menu text-nowrap">
-                                                    <li>
-                                                        <a>Action 1</a>
-                                                    </li>
-                                                    <li>
-                                                        <a>Action 2</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
+<div class="flex">
+    <h1 class="flex-1 font-bold text-xxl">Employee List</h1>
+    <button type="button"
+            class="btn btn-primary"
+            hx-get="@Url.Action("CreateEmployee", "Home")"
+            hx-target="#app-modal-content"
+            hx-swap="innerHTML"
+            data-open-modal="app-modal">
+        Add New Employee
+    </button>
+</div>
+<div class="overflow-auto max-h-200">
+    <table class="table table-pin-rows table-counter">
+        <thead>
+            <tr>
+                <th class="w-0"></th>
+                <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.FullName)</th>
+                <th>@Html.DisplayNameFor(x => x.Employees.FirstOrDefault()!.Department)</th>
+                <th class="w-0"></th>
+            </tr>
+        </thead>
+        <tbody id="employee-table-body">
+            @if (Model.Employees.Any())
+            {
+                foreach (var employee in Model.Employees)
+                {
+                    <tr class="hover:bg-base-300">
+                        <td></td>
+                        <td>@employee.FullName</td>
+                        <td>@employee.Department</td>
+                        <td>
+                            <div class="join">
+                                <div class="tooltip" data-tip="Details">
+                                    <button type="button" 
+                                            class="btn btn-ghost btn-square join-item text-info"
+                                            hx-get="@Url.Action("DetailsEmployee", "Home", new { Id = employee.Id })"
+                                            hx-target="#app-modal-content"
+                                            hx-swap="innerHTML"
+                                            data-open-modal="app-modal">
+                                        <span class="material-symbols-rounded">info</span>
+                                    </button>
+                                </div>
+                                <div class="tooltip" data-tip="Delete">
+                                    <button type="button" class="btn btn-ghost btn-square join-item text-error">
+                                        <span class="material-symbols-rounded">delete</span>
+                                    </button>
+                                </div>
+                                <div class="tooltip" data-tip="More">
+                                    <button popovertarget="@($"more-menu-{employee.Id}")"
+                                            type="button"
+                                            class="btn btn-ghost btn-square join-item">
+                                        <span class="material-symbols-rounded">more_horiz</span>
+                                    </button>
+                                    <div popover
+                                         id="@($"more-menu-{employee.Id}")"
+                                         class="dropdown dropdown-end rounded-box bg-base-200">
+                                        <ul class="menu text-nowrap">
+                                            <li>
+                                                <button type="button">Action 1</button>
+                                            </li>
+                                            <li>
+                                                <button type="button">Action 2</button>
+                                            </li>
+                                        </ul>
                                     </div>
-                                </td>
-                            </tr>
-                        }
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
 </div>

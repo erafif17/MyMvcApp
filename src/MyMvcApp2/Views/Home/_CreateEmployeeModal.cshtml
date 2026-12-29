@@ -1,0 +1,39 @@
+﻿@model EmployeeCreateViewModel
+
+<div class="flex items-center mb-4">
+    <h2 class="flex-1 font-semibold text-xl">Employee Details</h2>
+    <button type="button" class="btn btn-square btn-ghost" onclick="closeAppModal()">
+        <span class="material-symbols-rounded">close</span>
+    </button>
+</div>
+
+<form asp-action="CreateEmployee"
+      id="employee-create-form"
+      class="grid gap-1"
+      hx-post="@Url.Action("CreateEmployee", "Home")"
+      hx-target="#employee-table-body"
+      hx-swap="beforeend">
+    @Html.AntiForgeryToken()
+
+    <fieldset class="fieldset">
+        <label asp-for="FirstName" class="label">First Name</label>
+        <input type="text" asp-for="FirstName" class="input w-full" required />
+    </fieldset>
+
+    <fieldset class="fieldset">
+        <label asp-for="LastName" class="label">Last Name</label>
+        <input type="text" asp-for="LastName" class="input w-full" required />
+    </fieldset>
+
+    <fieldset class="fieldset">
+        <label asp-for="Department" class="label">Department</label>
+        <select asp-for="Department" asp-items="ViewBag.Departments" class="select w-full" required>
+            <option value="">-- Select a Department --</option>
+        </select>
+    </fieldset>
+
+    <div class="modal-action">
+        <button type="button" class="btn btn-ghost" onclick="closeAppModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add New Employee</button>
+    </div>
+</form>

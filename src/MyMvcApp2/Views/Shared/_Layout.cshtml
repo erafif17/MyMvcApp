@@ -7,7 +7,6 @@
     <script type="importmap"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script src="~/lib/htmx/htmx.min.js"></script>
     <script src="~/lib/alpinejs/cdn.min.js" defer></script>
@@ -19,7 +18,7 @@
             <div class="navbar-center"></div>
             <div class="navbar-end">
                 <div role="tablist" class="tabs tabs-border">
-                    <button popovertarget="navbar-item-1" class="tab tab-active">Item 1</button>
+                    <button popovertarget="navbar-item-1" class="tab tab-active">Home</button>
                     <div popover id="navbar-item-1" class="dropdown dropdown-end rounded-box bg-base-200">
                         <ul class="menu text-nowrap">
                             <li>
@@ -30,15 +29,16 @@
                             </li>
                         </ul>
                     </div>
-                    <a class="tab">Item 2</a>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="container mx-auto py-2">
+    <main class="container grid gap-2 mx-auto py-4">
         @RenderBody()
     </main>
+
+    <partial name="_Modal" model='"app-modal"' />
     
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

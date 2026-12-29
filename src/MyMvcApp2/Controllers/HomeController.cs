@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MyMvcApp2.Data;
+using MyMvcApp2.Entities;
 using MyMvcApp2.Models;
 using System.Diagnostics;
 
@@ -10,9 +12,20 @@ namespace MyMvcApp2.Controllers
     {
         private readonly AppDbContext _context = context;
 
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var employeeList = await _context.Employees.AsNoTracking().ToListAsync();
+            var employeeList = await _context
+                .Employees
+                .AsNoTracking()
+                .Select(x => new EmployeeViewModel
+                {
+                    Id = x.Id,
+                    FirstName = x.FirstName,
+                    LastName = x.LastName,
+                    Department = x.Department,
+                })
+                .ToListAsync();
             var viewmodel = new HomeIndexViewModel
             {
                 Employees = employeeList
@@ -21,6 +34,72 @@ namespace MyMvcApp2.Controllers
             return View(viewmodel);
         }
 
+        [HttpGet]
+        public IActionResult CreateEmployee()
+        {
+            var departments = new List<string> { "Research and Development", "Product Management", "Support", "Engineering", "Legal", "Sales", "Training" };
+            var departmentListItem = departments.Select(x => new SelectListItem
+            {
+                Value = x,
+                Text = x,
+            });
+
+            ViewBag.Departments = departmentListItem;
+
+            return PartialView("_CreateEmployeeModal");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateEmployeeAsync(EmployeeCreateViewModel submissionModel)
+        {
+            var employee = new Employee
+            {
+                FirstName = submissionModel.FirstName,
+                LastName = submissionModel.LastName,
+                Department = submissionModel.Department,
+            };
+
+            await _context.Employees.AddAsync(employee);
+            await _context.SaveChangesAsync();
+
+            var viewmodel = new EmployeeViewModel
+            {
+                Id = employee.Id,
+                FirstName = submissionModel.FirstName,
+                LastName = submissionModel.LastName,
+                Department = submissionModel.Department,
+            };
+
+            return PartialView("_CreateEmployee", viewmodel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DetailsEmployee(int id)
+        {
+            var employee = await _context
+                .Employees
+                .AsNoTracking()
+                .Where(x => x.Id == id)
+                .Select(x => new EmployeeViewModel
+                {
+                    Id = x.Id,
+                    FirstName = x.FirstName,
+                    LastName = x.LastName,
+                    Department = x.Department
+                })
+                .FirstOrDefaultAsync();
+
+            if (employee is null)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return PartialView("_DetailsEmployeeModal", employee);
+            }
+        }
+
+        [HttpGet]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

@@ -1,0 +1,49 @@
+﻿@model EmployeeViewModel
+
+<tr class="hover:bg-base-300">
+    <td></td>
+    <td>@Model.FullName</td>
+    <td>@Model.Department</td>
+    <td>
+        <div class="join">
+            <div class="tooltip" data-tip="Details">
+                <a class="btn btn-ghost btn-square join-item text-info">
+                    <span class="material-symbols-rounded">info</span>
+                </a>
+            </div>
+            <div class="tooltip" data-tip="Delete">
+                <a class="btn btn-ghost btn-square join-item text-error">
+                    <span class="material-symbols-rounded">delete</span>
+                </a>
+            </div>
+            <div class="tooltip" data-tip="More">
+                <button popovertarget="@($"more-menu-{Model.Id}")"
+                        type="button"
+                        class="btn btn-ghost btn-square join-item">
+                    <span class="material-symbols-rounded">more_horiz</span>
+                </button>
+                <div popover
+                     id="@($"more-menu-{Model.Id}")"
+                     class="dropdown dropdown-end rounded-box bg-base-200">
+                    <ul class="menu text-nowrap">
+                        <li>
+                            <a>Action 1</a>
+                        </li>
+                        <li>
+                            <a>Action 2</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </td>
+</tr>
+
+<script>
+    const employeeCreateForm = document.getElementById('employee-create-form');
+    if (employeeCreateForm instanceof HTMLFormElement) {
+        employeeCreateForm.reset();
+    }
+
+    closeAppModal();
+</script>
