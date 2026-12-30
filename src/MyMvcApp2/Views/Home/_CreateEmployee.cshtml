@@ -1,20 +1,30 @@
 ﻿@model EmployeeViewModel
 
-<tr class="hover:bg-base-300">
+<tr class="hover:bg-base-300" data-employee-id="@Model.Id">
     <td></td>
     <td>@Model.FullName</td>
     <td>@Model.Department</td>
     <td>
         <div class="join">
             <div class="tooltip" data-tip="Details">
-                <a class="btn btn-ghost btn-square join-item text-info">
+                <button type="button" 
+                        class="btn btn-ghost btn-square join-item text-info"
+                        hx-get="@Url.Action("DetailsEmployee", "Home", new { Id = Model.Id })"
+                        hx-target="#app-modal-content"
+                        hx-swap="innerHTML"
+                        data-open-modal="app-modal">
                     <span class="material-symbols-rounded">info</span>
-                </a>
+                </button>
             </div>
             <div class="tooltip" data-tip="Delete">
-                <a class="btn btn-ghost btn-square join-item text-error">
+                <button type="button"
+                        class="btn btn-ghost btn-square join-item text-error"
+                        hx-get="@Url.Action("DeleteEmployee", "Home", new { Id = Model.Id })"
+                        hx-target="#app-modal-content"
+                        hx-swap="innerHTML"
+                        data-open-modal="app-modal">
                     <span class="material-symbols-rounded">delete</span>
-                </a>
+                </button>
             </div>
             <div class="tooltip" data-tip="More">
                 <button popovertarget="@($"more-menu-{Model.Id}")"
@@ -38,12 +48,3 @@
         </div>
     </td>
 </tr>
-
-<script>
-    const employeeCreateForm = document.getElementById('employee-create-form');
-    if (employeeCreateForm instanceof HTMLFormElement) {
-        employeeCreateForm.reset();
-    }
-
-    closeAppModal();
-</script>

@@ -1,0 +1,30 @@
+﻿@model EmployeeViewModel
+
+<div class="flex items-center mb-4">
+    <h2 class="flex-1 font-semibold text-xl text-error">Delete this employee?</h2>
+    <button type="button" class="btn btn-square btn-ghost" data-close-modal="app-modal">
+        <span class="material-symbols-rounded">close</span>
+    </button>
+</div>
+
+<dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
+    <dt class="opacity-60">First Name</dt>
+    <dd>@Model.FirstName</dd>
+
+    <dt class="opacity-60">Last Name</dt>
+    <dd>@Model.LastName</dd>
+
+    <dt class="opacity-60">Department</dt>
+    <dd>@Model.Department</dd>
+</dl>
+
+<div class="modal-action">
+    <button type="button" class="btn btn-ghost" data-close-modal="app-modal">Cancel</button>
+    <form hx-post="@Url.Action("DeleteEmployee", "Home", new { Id = Model.Id })"
+          hx-target='tr[data-employee-id="@Model.Id"]'
+          hx-swap="delete"
+          hx-disable="find button">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-error">Delete</button>
+    </form>
+</div>

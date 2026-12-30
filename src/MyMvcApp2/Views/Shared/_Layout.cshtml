@@ -38,7 +38,12 @@
         @RenderBody()
     </main>
 
-    <partial name="_Modal" model='"app-modal"' />
+    <dialog id="app-modal" class="modal">
+        <div id="app-modal-content" class="modal-box"></div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
     
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

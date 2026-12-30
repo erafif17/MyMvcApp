@@ -50,6 +50,7 @@ namespace MyMvcApp2.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateEmployeeAsync(EmployeeCreateViewModel submissionModel)
         {
             var employee = new Employee
@@ -69,6 +70,8 @@ namespace MyMvcApp2.Controllers
                 LastName = submissionModel.LastName,
                 Department = submissionModel.Department,
             };
+
+            Response.Headers.Append("HX-Trigger", "employee-created");
 
             return PartialView("_CreateEmployee", viewmodel);
         }
@@ -93,10 +96,54 @@ namespace MyMvcApp2.Controllers
             {
                 return NotFound();
             }
-            else
+
+            return PartialView("_DetailsEmployeeModal", employee);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteEmployeeAsync(int id)
+        {
+            var employee = await _context
+                .Employees
+                .AsNoTracking()
+                .Where(x => x.Id == id)
+                .Select(x => new EmployeeViewModel
+                {
+                    Id = x.Id,
+                    FirstName = x.FirstName,
+                    LastName = x.LastName,
+                    Department = x.Department
+                })
+                .FirstOrDefaultAsync();
+
+            if (employee is null)
             {
-                return PartialView("_DetailsEmployeeModal", employee);
+                return NotFound();
             }
+
+            return PartialView("_DeleteEmployeeModal", employee);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("DeleteEmployee")]
+        public async Task<IActionResult> DeleteEmployeeConfirmedAsync(int id)
+        {
+            var employee = await _context
+                .Employees
+                .FindAsync(id);
+
+            if (employee is null)
+            {
+                return NotFound();
+            }
+
+            _context.Employees.Remove(employee);
+            await _context.SaveChangesAsync();
+
+            Response.Headers.Append("HX-Trigger", "employee-deleted");
+
+            return Ok();
         }
 
         [HttpGet]

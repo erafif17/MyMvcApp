@@ -2,17 +2,17 @@
 
 <div class="flex items-center mb-4">
     <h2 class="flex-1 font-semibold text-xl">Employee Details</h2>
-    <button type="button" class="btn btn-square btn-ghost" onclick="closeAppModal()">
+    <button type="button" class="btn btn-square btn-ghost" data-close-modal="app-modal">
         <span class="material-symbols-rounded">close</span>
     </button>
 </div>
 
-<form asp-action="CreateEmployee"
-      id="employee-create-form"
+<form id="employee-create-form"
       class="grid gap-1"
       hx-post="@Url.Action("CreateEmployee", "Home")"
       hx-target="#employee-table-body"
-      hx-swap="beforeend">
+      hx-swap="beforeend"
+      hx-disable="find button">
     @Html.AntiForgeryToken()
 
     <fieldset class="fieldset">
@@ -33,7 +33,7 @@
     </fieldset>
 
     <div class="modal-action">
-        <button type="button" class="btn btn-ghost" onclick="closeAppModal()">Cancel</button>
+        <button type="button" class="btn btn-ghost" data-close-modal="app-modal">Cancel</button>
         <button type="submit" class="btn btn-primary">Add New Employee</button>
     </div>
 </form>
