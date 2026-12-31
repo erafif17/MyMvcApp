@@ -1,0 +1,10 @@
+﻿@model ToastViewModel
+
+<hx-partial id="app-toast">
+    <div class="alert @Model.AlertClass">
+        <span>@Model.Message</span>
+        <button type="button" class="btn btn-square btn-ghost btn-xs @Model.AlertContentClass" data-close="app-toast">
+            <span class="material-symbols-rounded">close</span>
+        </button>
+    </div>
+</hx-partial>

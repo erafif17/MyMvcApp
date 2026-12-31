@@ -147,6 +147,30 @@ namespace MyMvcApp2.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> EditEmployeeAsync(int id)
+        {
+            var employee = await _context
+                .Employees
+                .AsNoTracking()
+                .Where(x => x.Id == id)
+                .Select(x => new EmployeeViewModel
+                {
+                    Id = x.Id,
+                    FirstName = x.FirstName,
+                    LastName = x.LastName,
+                    Department = x.Department
+                })
+                .FirstOrDefaultAsync();
+
+            if (employee is null)
+            {
+                return NotFound();
+            }
+
+            return PartialView("_EditEmployeeModal", employee);
+        }
+
+        [HttpGet]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

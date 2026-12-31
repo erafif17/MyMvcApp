@@ -19,5 +19,11 @@
 </dl>
 
 <div class="modal-action">
-    <button type="button" class="btn btn-soft" data-close="app-modal">Close</button>
+    <button type="button" class="btn btn-ghost" data-close="app-modal">Close</button>
+    <button type="button" 
+            class="btn btn-primary"
+            hx-get="@Url.Action("EditEmployee", "Home", new { Id = Model.Id })"
+            hx-target="#app-modal-content">
+        Edit
+    </button>
 </div>
