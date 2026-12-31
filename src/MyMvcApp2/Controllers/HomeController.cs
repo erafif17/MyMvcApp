@@ -13,7 +13,7 @@ namespace MyMvcApp2.Controllers
         private readonly AppDbContext _context = context;
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> IndexAsync()
         {
             var employeeList = await _context
                 .Employees
@@ -38,7 +38,7 @@ namespace MyMvcApp2.Controllers
         public IActionResult CreateEmployee()
         {
             var departments = new List<string> { "Research and Development", "Product Management", "Support", "Engineering", "Legal", "Sales", "Training" };
-            var departmentListItem = departments.Select(x => new SelectListItem
+            var departmentListItem = departments.Order().Select(x => new SelectListItem
             {
                 Value = x,
                 Text = x,
@@ -77,7 +77,7 @@ namespace MyMvcApp2.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> DetailsEmployee(int id)
+        public async Task<IActionResult> DetailsEmployeeAsync(int id)
         {
             var employee = await _context
                 .Employees
@@ -143,7 +143,7 @@ namespace MyMvcApp2.Controllers
 
             Response.Headers.Append("HX-Trigger", "employee-deleted");
 
-            return Ok();
+            return PartialView("_DeleteEmployee");
         }
 
         [HttpGet]

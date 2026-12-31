@@ -26,10 +26,19 @@
     counter-reset: rowNumber;
 }
 
-.table-counter tbody tr {
-    counter-increment: rowNumber; 
+    .table-counter tbody tr {
+        counter-increment: rowNumber;
+    }
+
+        .table-counter tbody tr td:first-child::before {
+            content: counter(rowNumber);
+        }
+
+#app-toast .alert {
+    opacity: 0;
+    transition: opacity 300ms ease;
 }
 
-.table-counter tbody tr td:first-child::before {
-    content: counter(rowNumber);
-}
+    #app-toast .alert.is-visible {
+        opacity: 1;
+    }
